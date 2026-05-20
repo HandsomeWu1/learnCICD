@@ -1,0 +1,29 @@
+name: Python CI Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 查看 Python 版本
+        run: python --version
+
+      - name: 运行单文件测试
+        run: python cloud_native_ci_learning_project.py test
+
+      - name: 运行程序
+        run: python cloud_native_ci_learning_project.py
